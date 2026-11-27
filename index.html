@@ -126,6 +126,155 @@
             transform: scale(0.98);
         }
 
+
+        /* قسم العروض والأسعار */
+        .offers-section {
+            scroll-margin-top: 24px;
+        }
+
+        .offers-heading {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .offers-heading h2 {
+            color: var(--gold-accent);
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .offers-heading p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .offer-card {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid var(--btn-border);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 12px;
+        }
+
+        /* رابط الملف التعريفي داخل قسم العروض والأسعار */
+        .profile-file-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px;
+            margin-bottom: 14px;
+            border: 1px solid var(--btn-border);
+            border-radius: 18px;
+            background: linear-gradient(135deg, #fffdf9 0%, #f7ecd5 100%);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .profile-file-link:hover {
+            border-color: var(--gold-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(184, 134, 11, 0.15);
+        }
+
+        .profile-file-icon {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid var(--btn-border);
+            border-radius: 13px;
+            background: var(--icon-bg);
+            color: var(--gold-accent);
+        }
+
+        .profile-file-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .profile-file-text strong {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .profile-file-text span {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            line-height: 1.6;
+        }
+
+        .offer-label {
+            display: inline-block;
+            padding: 4px 10px;
+            border: 1px solid var(--btn-border);
+            border-radius: 999px;
+            color: var(--gold-accent);
+            background: var(--icon-bg);
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .offer-card h3 {
+            color: var(--text-primary);
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin: 12px 0 6px;
+        }
+
+        .offer-card p {
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .offer-price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-top: 1px solid var(--btn-border);
+            padding-top: 12px;
+            margin-top: 10px;
+        }
+
+        .offer-price-row span {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .offer-price-row strong {
+            color: var(--gold-accent);
+            font-size: 0.9rem;
+        }
+
+        .offer-whatsapp {
+            display: block;
+            text-align: center;
+            margin-top: 13px;
+            padding: 10px 14px;
+            border-radius: 11px;
+            color: #fff;
+            background: #1F8B4C;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: filter 0.2s ease, transform 0.2s ease;
+        }
+
+        .offer-whatsapp:hover {
+            filter: brightness(0.95);
+            transform: translateY(-1px);
+        }
+
         /* تنسيق حاوية الباركود */
         #qrcode img, #qrcode canvas {
             margin: 0 auto;
@@ -318,6 +467,32 @@
                     </div>
                 </a>
 
+
+                <!-- 3. العروض والأسعار -->
+                <a href="#offers" class="action-card rounded-2xl p-4 flex items-center justify-between gap-3.5 group block">
+                    <div class="flex items-center gap-3.5">
+                        <div class="icon-badge w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v7.5m-3.75-3.75h7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg leading-snug" style="color: var(--text-primary);">
+                                العروض والأسعار
+                            </h3>
+                            <p class="text-xs sm:text-sm mt-0.5" style="color: var(--text-secondary);">
+                                تعرف على الباقات واستفسر عن الأسعار
+                            </p>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 opacity-70 group-hover:opacity-100 group-hover:-translate-x-1 transition-all"
+                         style="color: var(--gold-accent);">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+                        </svg>
+                    </div>
+                </a>
+
                 <!-- 3. أرقام التواصل والحجوزات (0555503479) -->
                 <div class="action-card rounded-2xl p-4">
                     <div class="flex items-center justify-between mb-3.5">
@@ -373,6 +548,80 @@
                         </button>
                     </div>
                 </div>
+            </section>
+
+
+            <!-- قسم العروض والأسعار -->
+            <section id="offers" class="offers-section mb-7" aria-label="العروض والأسعار">
+                <div class="gold-divider mb-5"></div>
+
+                <div class="offers-heading">
+                    <h2>العروض والأسعار</h2>
+                    <p>باقات قاعة الأصالة للمناسبات</p>
+                </div>
+
+                <!-- فتح نفس الملف الموجود في البروفايل التعريفي -->
+                <a href="https://link.camscanner.com/7RUPcnP9wl" target="_blank" rel="noopener noreferrer"
+                   class="profile-file-link">
+                    <div class="profile-file-icon" aria-hidden="true">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 2.25H6.75A2.25 2.25 0 004.5 4.5v15a2.25 2.25 0 002.25 2.25h10.5a2.25 2.25 0 002.25-2.25V7.5l-5.25-5.25z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 2.25V7.5h5.25M8.25 12h7.5M8.25 15.75h7.5"/>
+                        </svg>
+                    </div>
+                    <div class="profile-file-text">
+                        <strong>ملف الباقات والعروض والأسعار</strong>
+                        <span>اضغط هنا لفتح الملف التعريفي نفسه ومعرفة التفاصيل والأسعار</span>
+                    </div>
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color: var(--gold-accent);">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+                    </svg>
+                </a>
+
+                <!-- بطاقة باقة 1: عدّل الاسم والوصف والسعر حسب عرض القاعة -->
+                <article class="offer-card">
+                    <span class="offer-label">باقة مميزة</span>
+                    <h3>باقة المناسبات</h3>
+                    <p>باقة مناسبة لإقامة مناسبتكم في قاعة الأصالة. تواصل معنا لمعرفة التفاصيل المتاحة.</p>
+                    <div class="offer-price-row">
+                        <span>السعر</span>
+                        <strong>حسب تفاصيل المناسبة</strong>
+                    </div>
+                    <a href="https://wa.me/966555503479?text=%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA"
+                       target="_blank" rel="noopener noreferrer" class="offer-whatsapp">
+                        استفسر عن الباقة عبر واتساب
+                    </a>
+                </article>
+
+                <!-- بطاقة باقة 2: عدّل الاسم والوصف والسعر حسب عرض القاعة -->
+                <article class="offer-card">
+                    <span class="offer-label">عرض خاص</span>
+                    <h3>عروض الموسم</h3>
+                    <p>تابع عروض القاعة المتوفرة للمناسبات والحجوزات خلال الموسم.</p>
+                    <div class="offer-price-row">
+                        <span>السعر</span>
+                        <strong>تواصل لمعرفة العرض الحالي</strong>
+                    </div>
+                    <a href="https://wa.me/966555503479?text=%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9"
+                       target="_blank" rel="noopener noreferrer" class="offer-whatsapp">
+                        استفسر عن العروض عبر واتساب
+                    </a>
+                </article>
+
+                <!-- بطاقة باقة 3: عدّل الاسم والوصف والسعر حسب عرض القاعة -->
+                <article class="offer-card">
+                    <span class="offer-label">خدمات إضافية</span>
+                    <h3>الخدمات والإضافات</h3>
+                    <p>استفسر عن الخدمات والإضافات المتاحة لتجهيز مناسبتكم بالطريقة المناسبة.</p>
+                    <div class="offer-price-row">
+                        <span>السعر</span>
+                        <strong>حسب الخدمة المطلوبة</strong>
+                    </div>
+                    <a href="https://wa.me/966555503479?text=%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D8%B6%D8%A7%D9%81%D9%8A%D8%A9"
+                       target="_blank" rel="noopener noreferrer" class="offer-whatsapp">
+                        استفسر عن الخدمات عبر واتساب
+                    </a>
+                </article>
             </section>
 
             <!-- فاصل زخرفي قبل قسم الباركود للطباعة والمشاركة -->
