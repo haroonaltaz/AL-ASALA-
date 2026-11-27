@@ -222,6 +222,81 @@
             transform: translateY(-1px);
         }
 
+
+        /* نموذج اختيار يوم وتاريخ الحجز */
+        .booking-form {
+            border-top: 1px solid var(--btn-border);
+            margin-top: 16px;
+            padding-top: 16px;
+        }
+
+        .booking-fields {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 10px;
+        }
+
+        .booking-field label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .booking-field select,
+        .booking-field input {
+            width: 100%;
+            min-width: 0;
+            min-height: 45px;
+            padding: 9px 10px;
+            border: 1px solid var(--btn-border);
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-primary);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .booking-field select:focus,
+        .booking-field input:focus {
+            border-color: var(--gold-accent);
+            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.10);
+        }
+
+        .booking-submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 12px;
+            padding: 12px 14px;
+            border: 0;
+            border-radius: 12px;
+            background: #1F8B4C;
+            color: #fff;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: filter 0.2s ease, transform 0.2s ease;
+        }
+
+        .booking-submit:hover {
+            filter: brightness(0.95);
+            transform: translateY(-1px);
+        }
+
+        .booking-note {
+            margin-top: 8px;
+            color: var(--text-secondary);
+            font-size: 0.72rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+
         /* تنسيق حاوية الباركود */
         #qrcode img, #qrcode canvas {
             margin: 0 auto;
@@ -465,6 +540,33 @@
                         </span>
                     </div>
 
+                    <!-- اختيار يوم وتاريخ الحجز -->
+                    <form class="booking-form" onsubmit="sendBookingRequest(event)">
+                        <div class="booking-fields">
+                            <div class="booking-field">
+                                <label for="booking-day">اليوم</label>
+                                <select id="booking-day" name="booking-day" required>
+                                    <option value="">اختر اليوم</option>
+                                    <option value="الأحد">الأحد</option>
+                                    <option value="الاثنين">الاثنين</option>
+                                    <option value="الثلاثاء">الثلاثاء</option>
+                                    <option value="الأربعاء">الأربعاء</option>
+                                    <option value="الخميس">الخميس</option>
+                                    <option value="الجمعة">الجمعة</option>
+                                    <option value="السبت">السبت</option>
+                                </select>
+                            </div>
+                            <div class="booking-field">
+                                <label for="booking-date">التاريخ</label>
+                                <input id="booking-date" name="booking-date" type="date" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="booking-submit">
+                            <span>إرسال طلب الحجز عبر واتساب</span>
+                        </button>
+                        <p class="booking-note">سيتم إرسال اليوم والتاريخ الذي اخترته إلى واتساب القاعة.</p>
+                    </form>
+
                     <!-- أزرار التواصل السريع الثلاثة -->
                     <div class="grid grid-cols-3 gap-2 pt-1">
                         <!-- زر واتساب مباشر -->
@@ -604,6 +706,53 @@
             document.body.removeChild(tempInput);
         }
 
+
+        // تحديد تاريخ اليوم كأقل تاريخ متاح للحجز، ومزامنة اسم اليوم مع التقويم
+        function setupBookingDate() {
+            const dateInput = document.getElementById('booking-date');
+            const daySelect = document.getElementById('booking-day');
+            if (!dateInput || !daySelect) return;
+
+            const now = new Date();
+            const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+                .toISOString().split('T')[0];
+            dateInput.min = localToday;
+
+            dateInput.addEventListener('change', () => {
+                if (!dateInput.value) return;
+                const selectedDate = new Date(dateInput.value + 'T12:00:00');
+                const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+                daySelect.value = days[selectedDate.getDay()];
+            });
+        }
+
+        // إرسال اليوم والتاريخ المختارين إلى واتساب القاعة
+        function sendBookingRequest(event) {
+            event.preventDefault();
+
+            const day = document.getElementById('booking-day').value;
+            const dateValue = document.getElementById('booking-date').value;
+            if (!day || !dateValue) {
+                showToast('فضلاً اختر اليوم والتاريخ أولاً');
+                return;
+            }
+
+            const selectedDate = new Date(dateValue + 'T12:00:00');
+            const dayNames = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+            const actualDay = dayNames[selectedDate.getDay()];
+            if (day !== actualDay) {
+                showToast('اليوم المختار لا يطابق التاريخ، فضلاً اختر التاريخ الصحيح');
+                return;
+            }
+
+            const formattedDate = selectedDate.toLocaleDateString('ar-SA', {
+                year: 'numeric', month: 'long', day: 'numeric'
+            });
+            const message = `السلام عليكم، أرغب بالاستفسار عن حجز قاعة الأصالة للمناسبات.\n\nاليوم: ${day}\nالتاريخ: ${formattedDate}\n\nأرجو إفادتي بالتوفر والتفاصيل. شكراً لكم.`;
+            const whatsappUrl = 'https://wa.me/966555503479?text=' + encodeURIComponent(message);
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
         // نسخ رقم الهاتف إلى الحافظة
         function copyPhoneNumber() {
             fallbackCopyText('0555503479', 'تم نسخ الرقم 0555503479 بنجاح');
@@ -702,7 +851,10 @@
         }
 
         // توليد الباركود تلقائياً عند تحميل الصفحة
-        window.addEventListener('DOMContentLoaded', renderQRCode);
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQRCode();
+            setupBookingDate();
+        });
     </script>
 </body>
 </html>
